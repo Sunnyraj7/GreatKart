@@ -1,0 +1,18 @@
+<script>
+setTimeout(function() {
+    $('.alert').fadeOut('slow'); // fade out all alerts
+}, 3000); // 3 seconds
+</script>
+
+{% if messages %}
+<div class="container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-2" role="alert">
+        {{ message }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

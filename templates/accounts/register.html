@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="section-content padding-y">
+	<div class="card mx-auto shadow-lg" style="max-width:520px; margin-top:40px; border-radius:10px;">
+		<article class="card-body">
+			{% include 'includes/alerts.html' %}
+			
+			<header class="mb-4 text-center">
+				<h4 class="card-title">Sign Up</h4>
+				<p class="text-muted">Create your account in just a few steps</p>
+			</header>
+
+			<form action="{% url 'register' %}" method="post" novalidate>
+				{% csrf_token %}
+
+				<!-- First & Last Name -->
+				<div class="form-row row">
+					<div class="col-md-6 form-group mb-3">
+						<label class="form-label">First Name</label>
+						{{ form.first_name }}
+						<small class="text-danger">{{ form.first_name.errors }}</small>
+					</div>
+					<div class="col-md-6 form-group mb-3">
+						<label class="form-label">Last Name</label>
+						{{ form.last_name }}
+						<small class="text-danger">{{ form.last_name.errors }}</small>
+					</div>
+				</div>
+
+				<!-- Email -->
+				<div class="form-group mb-3">
+					<label class="form-label">Email</label>
+					{{ form.email }}
+					<small class="text-danger">{{ form.email.errors }}</small>
+				</div>
+
+				<!-- Phone -->
+				<div class="form-group mb-3">
+					<label class="form-label">Phone Number</label>
+					{{ form.phone_number }}
+					<small class="text-danger">{{ form.phone_number.errors }}</small>
+				</div>
+
+				<!-- Password -->
+				<div class="form-row row">
+					<div class="col-md-6 form-group mb-3">
+						<label class="form-label">Password</label>
+						{{ form.password }}
+						<small class="text-danger">{{ form.password.errors }}</small>
+					</div>
+					<div class="col-md-6 form-group mb-3">
+						<label class="form-label">Confirm Password</label>
+						{{ form.confirm_password }}
+						<small class="text-danger">{{ form.confirm_password.errors }}</small>
+					</div>
+				</div>
+
+				<!-- Non field errors -->
+				{% if form.non_field_errors %}
+					<div class="alert alert-danger mt-2">
+						{{ form.non_field_errors }}
+					</div>
+				{% endif %}
+
+				<!-- Submit -->
+				<div class="form-group">
+					<button type="submit" class="btn btn-primary w-100" style="border-radius: 25px;">
+						Register
+					</button>
+				</div>
+			</form>
+		</article>
+	</div>
+
+	<p class="text-center mt-4">
+		Already have an account? <a href="{% url 'login' %}">Log In</a>
+	</p>
+</section>
+{% endblock %}
